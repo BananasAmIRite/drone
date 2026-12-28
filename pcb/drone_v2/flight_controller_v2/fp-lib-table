@@ -1,0 +1,6 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "icm40609") (type "KiCad") (uri "${KIPRJMOD}/icm40609/icm40609.pretty") (options "") (descr ""))
+	(lib (name "lr62e") (type "KiCad") (uri "${KIPRJMOD}/lr62e/lr62e.pretty") (options "") (descr ""))
+	(lib (name "SamacSys_Parts") (type "KiCad") (uri "C:/Users/jason/SamacSys/KiCad/SamacSys_Parts.pretty") (options "") (descr ""))
+)

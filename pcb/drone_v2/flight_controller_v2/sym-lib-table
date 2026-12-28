@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "icm40609") (type "KiCad") (uri "${KIPRJMOD}/icm40609/icm40609.kicad_sym") (options "") (descr ""))
+	(lib (name "LR62E") (type "KiCad") (uri "${KIPRJMOD}/lr62e/LR62E.kicad_sym") (options "") (descr ""))
+)
