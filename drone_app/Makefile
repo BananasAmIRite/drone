@@ -83,10 +83,10 @@ Core/Src/sysmem.c \
 Core/Src/syscalls.c  
 
 # Drone driver C sources
-C_SOURCES += $(wildcard DroneDrivers/*.c) $(wildcard DroneDrivers/bmp5/*.c) $(wildcard DroneDrivers/icm40609/*.c) $(wildcard DroneDrivers/lis2mdl/*.c)
+C_SOURCES += $(wildcard DroneDrivers/*.c) $(wildcard DroneDrivers/bmp5/*.c) $(wildcard DroneDrivers/icm40609/*.c) $(wildcard DroneDrivers/lis2mdl/*.c) $(wildcard DroneDrivers/pmw3901/*.c) $(wildcard DroneDrivers/lr62e/*.c)
 
 # C++ sources
-CXX_SOURCES = $(wildcard App/*.cpp) $(wildcard App/io/*.cpp) $(wildcard App/data/*.cpp) $(wildcard DroneDrivers/bmp5/*.cpp) $(wildcard DroneDrivers/icm40609/*.cpp) $(wildcard DroneDrivers/lis2mdl/*.cpp)
+CXX_SOURCES = $(wildcard App/*.cpp) $(wildcard App/io/*.cpp) $(wildcard App/data/*.cpp) $(wildcard DroneDrivers/bmp5/*.cpp) $(wildcard DroneDrivers/icm40609/*.cpp) $(wildcard DroneDrivers/lis2mdl/*.cpp) $(wildcard DroneDrivers/pmw3901/*.cpp) $(wildcard DroneDrivers/lr62e/*.cpp)
 
 # ASM sources
 ASM_SOURCES =  \
@@ -157,6 +157,8 @@ C_INCLUDES =  \
 -IDroneDrivers/bmp5 \
 -IDroneDrivers/icm40609 \
 -IDroneDrivers/lis2mdl \
+-IDroneDrivers/pmw3901 \
+-IDroneDrivers/lr62e \
 -IFATFS/Target \
 -IFATFS/App \
 -ICore/Inc \
@@ -193,7 +195,7 @@ LDSCRIPT = STM32H753xx_FLASH.ld
 # libraries
 LIBS = -lc -lm -lnosys 
 LIBDIR = 
-LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections
+LDFLAGS = $(MCU) -specs=nano.specs -u _printf_float -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections
 
 # default action: build all
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin

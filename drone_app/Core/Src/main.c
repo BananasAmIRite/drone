@@ -773,6 +773,15 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 
+// Sends printf() to USART2 (TX = PA2), 115200 8N1. Overrides the weak _write() in syscalls.c.
+// Output goes out at each \n. It waits for the UART, about 0.1 ms per character.
+int _write(int file, char *ptr, int len)
+{
+  (void)file;
+  HAL_UART_Transmit(&huart2, (uint8_t *)ptr, (uint16_t)len, HAL_MAX_DELAY);
+  return len;
+}
+
 /* USER CODE END 4 */
 
  /* MPU Configuration */
