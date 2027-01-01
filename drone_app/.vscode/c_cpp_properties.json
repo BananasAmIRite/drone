@@ -1,0 +1,48 @@
+{
+    "configurations": [
+        {
+            "name": "STM32H753",
+            "compilerPath": "C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/11.3 rel1/bin/arm-none-eabi-g++.exe",
+            "compilerArgs": [
+                "-mcpu=cortex-m7",
+                "-mthumb",
+                "-mfpu=fpv5-d16",
+                "-mfloat-abi=hard"
+            ],
+            "intelliSenseMode": "gcc-arm",
+            "cStandard": "gnu11",
+            "cppStandard": "gnu++20",
+            "includePath": [
+                "${workspaceFolder}",
+                "${workspaceFolder}/App",
+                "${workspaceFolder}/App/io",
+                "${workspaceFolder}/App/data",
+                "${workspaceFolder}/App/controllers",
+                "${workspaceFolder}/DroneDrivers",
+                "${workspaceFolder}/DroneDrivers/bmp5",
+                "${workspaceFolder}/DroneDrivers/icm40609",
+                "${workspaceFolder}/DroneDrivers/lis2mdl",
+                "${workspaceFolder}/DroneDrivers/pmw3901",
+                "${workspaceFolder}/DroneDrivers/lr62e",
+                "${workspaceFolder}/FATFS/Target",
+                "${workspaceFolder}/FATFS/App",
+                "${workspaceFolder}/Core/Inc",
+                "${workspaceFolder}/Drivers/STM32H7xx_HAL_Driver/Inc",
+                "${workspaceFolder}/Drivers/STM32H7xx_HAL_Driver/Inc/Legacy",
+                "${workspaceFolder}/Middlewares/Third_Party/FatFs/src",
+                "${workspaceFolder}/Drivers/CMSIS/Device/ST/STM32H7xx/Include",
+                "${workspaceFolder}/Drivers/CMSIS/Include",
+                "${workspaceFolder}/Middlewares/Third_Party/FreeRTOS/Source/include",
+                "${workspaceFolder}/Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2",
+                "${workspaceFolder}/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F",
+                "${workspaceFolder}/Drivers/CMSIS/RTOS2/Include"
+            ],
+            "defines": [
+                "USE_PWR_LDO_SUPPLY",
+                "USE_HAL_DRIVER",
+                "STM32H753xx"
+            ]
+        }
+    ],
+    "version": 4
+}

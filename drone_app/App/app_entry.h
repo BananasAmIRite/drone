@@ -1,13 +1,13 @@
 #pragma once
 
-// C-callable entry points into the C++ app, used by Core/Src/main.c.
+// C-callable entry point into the C++ app, used by Core/Src/main.c.
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+// Creates the app's threads. Call between osKernelInitialize() and osKernelStart().
 void app_start(void);
-void app_loop(void);
 
 #ifdef __cplusplus
 }

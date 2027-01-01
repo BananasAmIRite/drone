@@ -99,7 +99,7 @@ Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/port.c
 C_SOURCES += $(wildcard DroneDrivers/*.c) $(wildcard DroneDrivers/bmp5/*.c) $(wildcard DroneDrivers/icm40609/*.c) $(wildcard DroneDrivers/lis2mdl/*.c) $(wildcard DroneDrivers/pmw3901/*.c) $(wildcard DroneDrivers/lr62e/*.c)
 
 # C++ sources
-CXX_SOURCES = $(wildcard App/*.cpp) $(wildcard App/io/*.cpp) $(wildcard App/data/*.cpp) $(wildcard DroneDrivers/bmp5/*.cpp) $(wildcard DroneDrivers/icm40609/*.cpp) $(wildcard DroneDrivers/lis2mdl/*.cpp) $(wildcard DroneDrivers/pmw3901/*.cpp) $(wildcard DroneDrivers/lr62e/*.cpp)
+CXX_SOURCES = $(wildcard App/*.cpp) $(wildcard App/io/*.cpp) $(wildcard App/data/*.cpp) $(wildcard App/controllers/*.cpp) $(wildcard App/estimator/*.cpp) $(wildcard DroneDrivers/bmp5/*.cpp) $(wildcard DroneDrivers/icm40609/*.cpp) $(wildcard DroneDrivers/lis2mdl/*.cpp) $(wildcard DroneDrivers/pmw3901/*.cpp) $(wildcard DroneDrivers/lr62e/*.cpp)
 
 # ASM sources
 ASM_SOURCES =  \
@@ -163,9 +163,13 @@ AS_INCLUDES =
 
 # C includes
 C_INCLUDES =  \
+-I. \
 -IApp \
 -IApp/io \
 -IApp/data \
+-IApp/controllers \
+-IApp/math \
+-IApp/estimator \
 -IDroneDrivers \
 -IDroneDrivers/bmp5 \
 -IDroneDrivers/icm40609 \
@@ -201,6 +205,9 @@ CFLAGS += -MMD -MP -MF"$(@:%.o=%.d)"
 
 # C++ flags: same as C, minus runtime features that are costly on an MCU
 CXXFLAGS += $(CFLAGS) -std=gnu++17 -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit
+
+# Eigen: stop with an assert if a matrix would use the heap. malloc() is not safe from several threads here.
+CXXFLAGS += -DEIGEN_NO_MALLOC
 
 
 #######################################

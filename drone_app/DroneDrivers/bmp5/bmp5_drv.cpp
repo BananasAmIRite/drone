@@ -10,20 +10,20 @@ extern I2C_HandleTypeDef hi2c1;
 bmp5_dev bmp5_io; 
 struct bmp5_osr_odr_press_config bmp5_osr_odr_config; 
 struct bmp5_sensor_data bmp_sensor_data; 
-volatile double bmp5_altitude;
+volatile float bmp5_altitude;
 
 
 #define BMP5_CAL_PTS 10
-double bmp5_cal_zero = 0; 
+float bmp5_cal_zero = 0; 
 
-static double pressure_to_altitude(double pressure_pa) {
-    double u = pressure_pa / 101325.0 - 1.0;
-    return -44330.0 * u * ( 0.1902
-                     + u * (-0.07701198
-                     + u * ( 0.0464587605
-                     + u * (-0.0326349563
-                     + u * ( 0.0248665313
-                     + u * (-0.0199338404))))));
+static float pressure_to_altitude(float pressure_pa) {
+    float u = pressure_pa / 101325.0f - 1.0f;
+    return -44330.0f * u * ( 0.1902f
+                     + u * (-0.07701198f
+                     + u * ( 0.0464587605f
+                     + u * (-0.0326349563f
+                     + u * ( 0.0248665313f
+                     + u * (-0.0199338404f))))));
 }
 
 int8_t bmp5_read_altitude(BarometerReadings* readings) {
@@ -53,7 +53,7 @@ int8_t bmp5_read_altitude(BarometerReadings* readings) {
 
 int8_t bmp5_calibrate()
 {
-    double altitude_sum = 0.0;
+    float altitude_sum = 0.0f;
     bmp5_cal_zero = 0; // readings below must be absolute, even when recalibrating
 
     BarometerReadings readings = {}; 

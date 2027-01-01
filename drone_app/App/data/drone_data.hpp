@@ -1,13 +1,36 @@
 #pragma once
 
 #include <cstdint>
+#include <Eigen/Core>
+#include "quaternion.hpp"
+
+// outputs scaled from 0 to 1
+
+// fl    ^ y   fr
+//       |
+// z<----o x
+// 
+// bl          br
+struct DroneOutput {
+    float fl_output; 
+    float fr_output; 
+    float bl_output; 
+    float br_output; 
+};
 
 struct BarometerReadings {
-    double pressure; 
-    double altitude_meters; 
-    double altitude_filtered_m;
+    float pressure; 
+    float altitude_meters; 
+    float altitude_filtered_m;
     bool available; 
 }; 
+
+struct DroneState {
+    Eigen::Vector3f position; 
+    Eigen::Vector3f velocity; 
+    Quaternion attitude;
+}; 
+
 
 struct Vector3 {
     float x;
